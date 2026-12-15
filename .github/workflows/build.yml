@@ -107,8 +107,8 @@ jobs:
 
       - name: Download aas-sign
         env:
-          AAS_SIGN_BUILD_VERSION: 2026-06-14
-          AAS_SIGN_CHECKSUM: 6c122b815978841d4b9cce9ed403748b3a11a4ebd21d8b93950d8cdd774c1901
+          AAS_SIGN_BUILD_VERSION: 2026-12-15
+          AAS_SIGN_CHECKSUM: 578beb251a68547e9564dabe7f1d71a051465feb0ed3a42f4909018601d7e034
         run: |
           curl \
             --fail \
