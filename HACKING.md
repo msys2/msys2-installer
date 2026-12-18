@@ -1,7 +1,7 @@
 ## Build Instructions
 
 ```bash
-# Run in a MINGW64 environment
+# Run in a CLANG64 environment
 ./make-msys2-installer
 ```
 

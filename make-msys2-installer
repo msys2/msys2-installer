@@ -47,8 +47,13 @@ create_archives() {
 create_sfx() {
   echo "[Creating SFX...]"
 
+  local _output="${_thisdir}/msys2-base-${_arch_name}-${_date}.sfx.exe"
+  local _payload="${_output}.payload"
   pushd "${_newmsysbase}" > /dev/null
-    "${_thisdir}/create-sfx.sh" "msys64" "${_thisdir}/msys2-base-${_arch_name}-${_date}.sfx.exe"
+    rm -f "${_payload}"
+    7z-zstd a "${_payload}" -ms1T -m0=zstd -mx22 msys64
+    cat "${MINGW_PREFIX}/lib/7zip-zstd/7zCon.sfx" "${_payload}" > "${_output}"
+    rm "${_payload}"
   popd > /dev/null
 }
 
@@ -116,6 +121,7 @@ main() {
   pacman -S --noconfirm --needed \
     "${MINGW_PACKAGE_PREFIX}-qt-installer-framework" \
     "${MINGW_PACKAGE_PREFIX}-7zip" \
+    "${MINGW_PACKAGE_PREFIX}-7zip-zstd" \
     "${MINGW_PACKAGE_PREFIX}-xz" \
     "${MINGW_PACKAGE_PREFIX}-zstd" \
     "tar"
