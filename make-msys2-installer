@@ -109,10 +109,20 @@ create_chroot_system() {
     mkdir -p var/lib/pacman
     mkdir -p var/log
     mkdir -p tmp
+    mkdir -p usr/bin
+
+    # Mount /usr/bin to /bin (not available by default in the chroot)
+    mount -f -o bind "${_newmsys}/usr/bin" "${_newmsys}/bin"
+    trap 'umount "${_newmsys}/bin"' EXIT
+    trap 'exit 1' INT TERM
 
     pacman -Syu --root "${_newmsys}"
     pacman -S filesystem msys2-runtime --noconfirm --root "${_newmsys}"
     dynamicbase_hack pacman -S base --noconfirm --root "${_newmsys}"
+
+    umount "${_newmsys}/bin"
+    trap - EXIT INT TERM
+
     pacman -Q --root "${_newmsys}" > "${_thisdir}/msys2-base-${_arch_name}-${_date}.packages.txt"
   popd > /dev/null
 }
